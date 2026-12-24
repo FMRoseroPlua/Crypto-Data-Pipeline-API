@@ -1,0 +1,15 @@
+services:
+  db:                                   # nombre del servicio
+    image: postgres:16                  # la imagen oficial
+    container_name: crypto_db
+    environment:                        # se leen desde tu archivo .env
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5433:5432"                     # tu_pc:contenedor
+    volumes:
+      - pgdata:/var/lib/postgresql/data # guarda los datos de forma persistente
+
+volumes:
+  pgdata:

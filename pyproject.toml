@@ -7,7 +7,14 @@ authors = [
     { name = "Felipe RP", email = "felipem.roserop@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.1",
+    "pandas>=3.1.2",
+    "psycopg2-binary>=2.9.13",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
 
 [project.scripts]
 cripto-pipeline = "cripto_pipeline:main"
@@ -15,3 +22,9 @@ cripto-pipeline = "cripto_pipeline:main"
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
